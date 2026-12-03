@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <!-- Decorative background orbs (CSS-animated, no JS) -->
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+    <!-- Non-blocking storage error banner (hidden until JS shows it) -->
+    <div id="storage-error-banner" role="alert" aria-live="polite">
+      ⚠️ Local Storage unavailable — data won't be saved this session.
+    </div>
+
+    <!-- Timer completion toast (hidden until notify() shows it) -->
+    <div id="timer-toast" role="status" aria-live="polite"></div>
+
+    <div class="dashboard">
+
+      <!-- Greeting module -->
+      <section id="greeting" aria-label="Greeting">
+        <div class="greeting-left">
+          <p id="time"></p>
+          <p id="date"></p>
+        </div>
+        <div class="greeting-right">
+          <span class="greeting-badge" id="greeting-badge" aria-hidden="true">🌅</span>
+          <h1 id="greeting-text"></h1>
+        </div>
+      </section>
+
+      <!-- Main three-column grid -->
+      <div class="main-grid">
+
+        <!-- Timer module -->
+        <section id="timer" aria-label="Focus Timer">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">⏱</span>
+            <h2 class="card-title">Focus Timer</h2>
+            <span class="timer-status" id="timer-status">Idle</span>
+          </div>
+
+          <div class="timer-ring-wrap" aria-hidden="true">
+            <svg class="timer-ring" viewBox="0 0 120 120">
+              <circle class="ring-track" cx="60" cy="60" r="52" />
+              <circle class="ring-fill"  cx="60" cy="60" r="52" id="ring-fill" />
+            </svg>
+            <div id="timer-display" aria-live="off">25:00</div>
+          </div>
+
+          <p class="timer-display-sr" id="timer-display-sr" aria-live="polite" aria-atomic="true"></p>
+
+          <div class="timer-controls">
+            <button id="btn-start" class="btn btn--primary">▶ Start</button>
+            <button id="btn-stop"  class="btn btn--secondary" disabled>⏸ Stop</button>
+            <button id="btn-reset" class="btn btn--ghost">↺ Reset</button>
+          </div>
+        </section>
+
+        <!-- Todo list module -->
+        <section id="todo" aria-label="Tasks">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">✅</span>
+            <h2 class="card-title">Tasks</h2>
+            <span class="task-counter" id="task-counter" aria-live="polite">0 / 0</span>
+          </div>
+
+          <div class="todo-inputs">
+            <input
+              id="todo-input"
+              type="text"
+              placeholder="Add a new task…"
+              autocomplete="off"
+              aria-label="New task description"
+            />
+            <button id="todo-add-btn" class="btn btn--primary">Add</button>
+          </div>
+          <span id="todo-error" class="error" role="alert" aria-live="polite"></span>
+
+          <ul id="todo-list" aria-label="Task list"></ul>
+        </section>
+
+        <!-- Quick links module -->
+        <section id="quick-links" aria-label="Quick Links">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">🔗</span>
+            <h2 class="card-title">Quick Links</h2>
+          </div>
+
+          <div class="link-inputs">
+            <input
+              id="link-label-input"
+              type="text"
+              placeholder="Name"
+              autocomplete="off"
+              aria-label="Link name"
+            />
+            <input
+              id="link-url-input"
+              type="text"
+              placeholder="https://…"
+              autocomplete="off"
+              aria-label="Link URL"
+            />
+            <button id="link-add-btn" class="btn btn--primary">Add</button>
+          </div>
+          <span id="link-label-error" class="error" role="alert" aria-live="polite"></span>
+          <span id="link-url-error"   class="error" role="alert" aria-live="polite"></span>
+
+          <div id="links-container" aria-label="Saved links"></div>
+        </section>
+
+      </div><!-- /.main-grid -->
+    </div><!-- /.dashboard -->
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
