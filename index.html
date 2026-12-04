@@ -14,6 +14,46 @@
   </head>
   <body>
 
+    <!-- Settings panel toggle -->
+    <button id="settings-toggle" class="settings-toggle" aria-label="Settings">⚙️</button>
+
+    <!-- Settings panel overlay -->
+    <div id="settings-panel" class="settings-panel">
+      <div class="settings-panel__content">
+        <div class="settings-panel__header">
+          <h2>Settings</h2>
+          <button id="settings-close" class="btn btn--ghost" aria-label="Close settings">×</button>
+        </div>
+
+        <div class="settings-panel__body">
+          <!-- Challenge 2: Custom name -->
+          <div class="settings-group">
+            <label for="user-name-input">Your Name</label>
+            <input id="user-name-input" type="text" placeholder="Enter your name" />
+            <small>Personalize your greeting</small>
+          </div>
+
+          <!-- Challenge 3: Custom Pomodoro duration -->
+          <div class="settings-group">
+            <label for="timer-duration-input">Timer Duration (minutes)</label>
+            <input id="timer-duration-input" type="number" min="1" max="60" value="25" />
+            <small>Customize your focus session length</small>
+          </div>
+
+          <!-- Challenge 1: Light/Dark mode -->
+          <div class="settings-group">
+            <label for="theme-toggle">Theme</label>
+            <div class="theme-toggle-wrap">
+              <button id="theme-toggle" class="btn btn--secondary">
+                <span id="theme-icon">🌙</span>
+                <span id="theme-label">Dark Mode</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Decorative background orbs (CSS-animated, no JS) -->
     <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
     <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
@@ -74,7 +114,10 @@
           <div class="card-header">
             <span class="card-icon" aria-hidden="true">✅</span>
             <h2 class="card-title">Tasks</h2>
-            <span class="task-counter" id="task-counter" aria-live="polite">0 / 0</span>
+            <div class="task-actions">
+              <span class="task-counter" id="task-counter" aria-live="polite">0 / 0</span>
+              <button id="task-sort-btn" class="btn btn--ghost btn--icon" title="Sort tasks" aria-label="Sort tasks">↕</button>
+            </div>
           </div>
 
           <div class="todo-inputs">
